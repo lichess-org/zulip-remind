@@ -6,20 +6,18 @@
   "devDependencies": {
     "@types/node": "^14.6.0",
     "chrono-node": "^2.3.0",
-    "nodemon": "^2.0",
-    "ts-node": "^10",
     "typescript": "^4.2"
   },
   "dependencies": {
     "handy-redis": "^2.2.1",
     "redis": "^3.1.2",
     "timezone-support": "^2.0.2",
+    "tsx": "^4.22.4",
     "zulip-js": "^2.0.9"
   },
   "scripts": {
     "build": "tsc",
-    "dev": "nodemon --watch 'src/**/*.ts' --exec ts-node src/index.ts",
-    "start": "node dist/index.js",
-    "test": "mocha -r ts-node/register tests/**/*.test.ts"
+    "dev": "tsx watch src/index.ts",
+    "start": "tsx src/index.ts"
   }
 }

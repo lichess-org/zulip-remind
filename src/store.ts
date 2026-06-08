@@ -28,12 +28,12 @@ export class RedisStore implements Store {
   };
 
   list = async () => {
-    const entries = await this.client.zrange(this.setKey, 0, -1);
+    const entries = await this.client.zrange(this.setKey, "0", "-1");
     return entries.map(this.read).sort((a, b) => a.id - b.id);
   };
 
   poll = async () => {
-    const entry = (await this.client.zrange(this.setKey, 0, 0))[0];
+    const entry = (await this.client.zrange(this.setKey, "0", "0"))[0];
     if (entry) {
       try {
         const r: Remind = this.read(entry);
@@ -49,7 +49,7 @@ export class RedisStore implements Store {
   };
 
   delete = async (id: RemindId, by: UserId | false) => {
-    const entries = await this.client.zrange(this.setKey, 0, -1);
+    const entries = await this.client.zrange(this.setKey, "0", "-1");
     const entry = entries.find(e => {
       const remind = this.read(e);
       return remind.id == id && (!by || remind.from == by);

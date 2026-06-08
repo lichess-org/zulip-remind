@@ -10,3 +10,5 @@ export const markdownTable = (rows: string[][]) =>
 export const printDate = (date: Date): string => `<time:${date.toISOString()}>`;
 
 export const sleep = promisify(setTimeout);
+
+export const hostedOn = process.env.HOSTED_ON || 'unknown';

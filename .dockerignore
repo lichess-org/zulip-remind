@@ -1,8 +1,4 @@
-**
+dist
+node_modules
 
-!./entrypoint.sh
-!./package.json
-!./src/*
-!./tsconfig.json
-!./yarn.lock
-!./zuliprc
+zuliprc

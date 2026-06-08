@@ -30,8 +30,8 @@ You may name it `remind` as I did, or anything else you like.
 After it's created, download its `zuliprc` file and put it at the root of this project.
 
 ```
-yarn install
-yarn dev
+pnpm install
+pnpm dev
 ```
 
 And you're set, try using it from your Zulip instance.
@@ -39,17 +39,11 @@ And you're set, try using it from your Zulip instance.
 ### Docker
 You can easily start the docker container with: 
 ```
-docker-compose up -d
+docker compose up --build -d
 ```
 Then a Redis database will start and the reminder automatically connects to it.
 
 Please provide the `zuliprc` file and put it at the root of this project.
-
-As host you need to provide the IP address of the computer the docker-compose is running on as REDIS_HOST.
-You also need to set the REDIS_PASSWORD for the container to work.
-The port is optional, if not set the standard port 6379 will be taken.
-
-To set these variables mentioned above please copy the .env.example file and paste it as .env file and populate its fields.
 
 ## Redis configuration
 
@@ -65,7 +59,7 @@ REDIS_HOST
 Example:
 
 ```
-REDIS_PORT=9379 REDIS_DB=5 REDIS_HOST=127.0.0.1 yarn dev
+REDIS_PORT=9379 REDIS_DB=5 REDIS_HOST=127.0.0.1 pnpm dev
 ```
 
 ## Production
@@ -73,37 +67,5 @@ REDIS_PORT=9379 REDIS_DB=5 REDIS_HOST=127.0.0.1 yarn dev
 Build a prod release:
 
 ```
-yarn build
-```
-
-Deploy it to a server:
-
-```
-rsync -av zuliprc dist node_modules user@server:/home/zulip-remind/
-```
-
-Start it on the server:
-
-```
-node dist/index.js
-```
-
-### Systemd service definition
-
-```
-[Unit]
-Description=Zulip remind bot
-After=network.target
-
-[Service]
-User=root
-Group=root
-WorkingDirectory=/home/zulip-remind
-Environment="REDIS_PASSWORD="
-Environment="REDIS_PORT=6379"
-ExecStart=/usr/bin/node dist/index.js
-Restart=always
-
-[Install]
-WantedBy=multi-user.target
+pnpm build
 ```

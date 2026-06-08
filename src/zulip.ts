@@ -1,7 +1,7 @@
 /// <reference path="zulip-js.d.ts"/>
 
 import type { ApiResponse, Msg, ZulipClient } from 'zulip-js';
-import { sleep } from './util';
+import { hostedOn, sleep } from './util';
 
 export type UserId = number;
 
@@ -40,7 +40,7 @@ export const messageLoop = async (zulip: ZulipClient, handler: (msg: Msg, cmd: s
   const me = await assertSuccess(zulip.users.me.getProfile());
   let lastEventId = q.last_event_id;
   console.log(`Connected to zulip as @${me.full_name}, awaiting commands`);
-  await send(zulip, { type: 'stream', to: 'zulip', topic: 'bots log' }, 'I started.');
+  await send(zulip, { type: 'stream', to: 'zulip', topic: 'bots log' }, `I started (on \`${hostedOn}\`)`);
   while (true) {
     const timeout = setTimeout(() => {
       console.log('events.retrieve timed out. Exiting...');
